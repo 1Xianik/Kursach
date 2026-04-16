@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | ЛапаДруг</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .auth-wrap{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;}
+        .auth-card{background:white;border-radius:32px;padding:48px 44px;width:100%;max-width:500px;box-shadow:0 16px 40px rgba(43,108,98,0.1);border:1px solid #e0eeea;}
+        .auth-logo{text-align:center;margin-bottom:28px;}
+        .auth-logo .logo-icon{width:64px;height:64px;font-size:30px;border-radius:20px;margin:0 auto 16px;}
+        .auth-title{font-size:26px;font-weight:700;color:#1d413c;text-align:center;margin-bottom:8px;}
+        .auth-sub{text-align:center;color:#527a72;margin-bottom:28px;}
+        .auth-field{margin-bottom:16px;}
+        .auth-label{display:block;font-weight:600;font-size:14px;color:#2c3e4f;margin-bottom:8px;}
+        .auth-input,.auth-select{width:100%;padding:14px 20px;border-radius:50px;border:1.5px solid #cbd8d4;font-size:15px;outline:none;box-sizing:border-box;transition:border-color .2s;background:#fafefe;}
+        .auth-input:focus,.auth-select:focus{border-color:#2b6c62;}
+        .pw-wrap{position:relative;}.pw-wrap .auth-input{padding-right:48px;}
+        .pw-eye{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#527a72;cursor:pointer;background:none;border:none;font-size:16px;}
+        .auth-btn{width:100%;padding:16px;background:#2b6c62;color:white;border:none;border-radius:50px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;transition:background .2s;}
+        .auth-btn:hover{background:#1f554c;}
+        .divider{text-align:center;color:#8aada8;margin:24px 0;font-size:14px;position:relative;}
+        .divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:#ddecea;}
+        .divider::before{left:0;}.divider::after{right:0;}
+        .link-btn{display:block;text-align:center;padding:14px;border:1.5px solid #c7d9d4;border-radius:50px;color:#2b6c62;text-decoration:none;font-weight:600;font-size:15px;transition:all .2s;}
+        .link-btn:hover{background:#f0f7f5;}
+        .alert-box{padding:14px 20px;border-radius:16px;margin-bottom:20px;font-size:14px;display:none;}
+        .alert-box.show{display:block;background:#fef2f2;color:#b45454;border:1px solid #fbd5d5;}
+        .str-bar{height:4px;border-radius:4px;background:#e0eeea;margin-top:8px;}
+        .str-fill{height:100%;border-radius:4px;transition:width .3s,background .3s;width:0;}
+        .str-hint{font-size:12px;color:#8aada8;margin-top:4px;padding-left:8px;}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-row">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fas fa-paw"></i></div>
+                <div class="logo-text">ЛапаДруг</div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.php" class="nav-link"><i class="fas fa-home"></i> Главная</a></li>
+            </ul>
+        </div>
+    </header>
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <div class="auth-logo"><div class="logo-icon"><i class="fas fa-paw"></i></div></div>
+            <h1 class="auth-title">Создать аккаунт</h1>
+            <p class="auth-sub">Станьте частью нашего сообщества!</p>
+            <div class="alert-box" id="alertBox"></div>
+            <form action="../php/register.php" method="POST" id="regForm">
+                <div class="auth-field">
+                    <label class="auth-label"><i class="fas fa-user"></i> Имя</label>
+                    <input type="text" name="name" class="auth-input" placeholder="Ваше имя" required>
+                </div>
+                <div class="auth-field">
+                    <label class="auth-label"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" name="email" class="auth-input" placeholder="example@mail.ru" required>
+                </div>
+                <div class="auth-field">
+                    <label class="auth-label"><i class="fas fa-phone"></i> Телефон</label>
+                    <input type="tel" name="phone" class="auth-input" placeholder="+7 (900) 000-00-00" required>
+                </div>
+                <div class="auth-field">
+                    <label class="auth-label"><i class="fas fa-paw"></i> Тип питомца</label>
+                    <select name="pet_type" class="auth-select">
+                        <option value="Нет питомца">Нет питомца</option>
+                        <option value="Собака">Собака</option>
+                        <option value="Кошка">Кошка</option>
+                        <option value="Другое">Другое</option>
+                    </select>
+                </div>
+                <div class="auth-field">
+                    <label class="auth-label"><i class="fas fa-lock"></i> Пароль</label>
+                    <div class="pw-wrap">
+                        <input type="password" name="password" id="pw1" class="auth-input" placeholder="Минимум 6 символов" required oninput="checkStr(this.value)">
+                        <button type="button" class="pw-eye" onclick="togglePw('pw1','e1')"><i class="fas fa-eye" id="e1"></i></button>
+                    </div>
+                    <div class="str-bar"><div class="str-fill" id="strFill"></div></div>
+                    <div class="str-hint" id="strHint"></div>
+                </div>
+                <div class="auth-field">
+                    <label class="auth-label"><i class="fas fa-lock"></i> Повторите пароль</label>
+                    <div class="pw-wrap">
+                        <input type="password" name="password2" id="pw2" class="auth-input" placeholder="Повторите пароль" required>
+                        <button type="button" class="pw-eye" onclick="togglePw('pw2','e2')"><i class="fas fa-eye" id="e2"></i></button>
+                    </div>
+                </div>
+                <button type="submit" class="auth-btn"><i class="fas fa-user-plus"></i> Зарегистрироваться</button>
+            </form>
+            <div class="divider">уже есть аккаунт?</div>
+            <a href="login.html" class="link-btn"><i class="fas fa-sign-in-alt"></i> Войти</a>
+        </div>
+    </div>
+    <script>
+        const err = new URLSearchParams(window.location.search).get('error');
+        if (err) { const b=document.getElementById('alertBox'); b.textContent=decodeURIComponent(err); b.className='alert-box show'; }
+        function togglePw(id,eid) {
+            const i=document.getElementById(id), e=document.getElementById(eid);
+            if(i.type==='password'){i.type='text';e.className='fas fa-eye-slash';}else{i.type='password';e.className='fas fa-eye';}
+        }
+        function checkStr(v) {
+            let s=0;
+            if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+            const lvl=[{w:'0%',c:'#ccc',t:''},{w:'25%',c:'#e05c5c',t:'Слабый'},{w:'50%',c:'#e09a5c',t:'Средний'},{w:'75%',c:'#d4c62b',t:'Хороший'},{w:'100%',c:'#2b6c62',t:'Отличный'}];
+            const l=lvl[Math.min(s,4)];
+            document.getElementById('strFill').style.cssText=`width:${l.w};background:${l.c}`;
+            document.getElementById('strHint').textContent=l.t;
+        }
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            const p1=document.getElementById('pw1').value, p2=document.getElementById('pw2').value;
+            if(p1!==p2){e.preventDefault();const b=document.getElementById('alertBox');b.textContent='⚠️ Пароли не совпадают.';b.className='alert-box show';}
+        });
+    </script>
+</body>
+</html>
